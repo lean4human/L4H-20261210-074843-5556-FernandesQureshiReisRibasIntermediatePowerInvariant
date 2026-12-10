@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-074843-5556-FernandesQureshiReisRibasIntermediatePowerInvariant",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "On the set of isomorphism classes of all finite groups, let $P_1$ be the partition into singletons. Let $P_2$ be the partition in which the classes of $G$ and $H$ lie in the same block exactly when there is a single bijection $f\\colon G\\to H$ such that $f(g^n)=f(g)^n$ for every $g\\in G$ and every $n\\in\\mathbb{Z}$.\n\nDoes there exist a group invariant whose induced partition $P$ satisfies $P_1<P<P_2$? Here $A<B$ means every block of $A$ is contained in a block of $B$ and $A\\ne B$.",
+          "title": "An invariant strictly between group isomorphism and simultaneous power equivalence (Fernandes–Qureshi–Reis–Ribas, Problem 6.2)",
+          "value": "An intermediate invariant distinguishes finite groups that have the same integer power operations up to a common relabeling, while still identifying some nonisomorphic groups."
+        },
+        "zh": {
+          "statement": "在所有有限群的同构类构成的集合上，令 $P_1$ 为单元素块组成的划分。在划分 $P_2$ 中，$G$ 与 $H$ 的同构类位于同一块，当且仅当存在一个双射 $f\\colon G\\to H$，使得对每个 $g\\in G$ 和每个 $n\\in\\mathbb{Z}$ 都有 $f(g^n)=f(g)^n$。\n\n是否存在一个群不变量，使其诱导的划分 $P$ 满足 $P_1<P<P_2$？这里 $A<B$ 表示 $A$ 的每一块都包含在 $B$ 的某一块中，且 $A\\ne B$。",
+          "title": "群同构与同时幂等价之间的中间不变量（Fernandes–Qureshi–Reis–Ribas，问题 6.2）",
+          "value": "这样的中间不变量能区分一些在同一重标记下具有相同整数幂运算的有限群，同时仍将某些不同构的群归在一起。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Arthur Fernandes",
+          "Claudio Qureshi",
+          "Lucas Reis",
+          "Sávio Ribas"
+        ],
+        "locator": "arXiv:2609.20516v1, §6, Problem 6.2, first alternative, printed and PDF p. 23.",
+        "path": "README.md",
+        "prior_credit": "Fernandes, Qureshi, Reis, and Ribas posed the intermediate-invariant problem in §6. Their Theorem 1.7 establishes that the two bounding partitions differ. The fixed TrureTuring declaration PowerInvariantRefinement.finite_source_endpoint proves the first alternative by taking simultaneous power equivalence together with agreement on abelianity.",
+        "revision": "3a3d07e780d65d31b1b2aae2c33d3b92efdd7f32",
+        "sha256": "447680eff2f90e8fb080c2fbc1bd77ce233ba6ba1fe4e3f20b4528ad329a302c"
+      },
+      "state": "preparing",
+      "target_digest": "35a1f3655e794b14c68cfca9b051fbd8c5674623463440759d392f273f0285d8"
+    }
+  }
 }
