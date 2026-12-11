@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bundle admits the one-element group and applies to all finite groups regardless of order, commutativity or nilpotency.",
+      "clause": "finite-groups",
+      "conclusion": "The target domain represents the finite group isomorphism classes of the source and permits relations on any of their representatives.",
+      "definitions": "The carrier has a genuine group law and a Finite instance. Finite group laws can be transported to finite small carriers within Type.",
+      "dependencies": "The target uses the Group and Finite notions from Mathlib and constructs carrier instances from the fields of each bundle.",
+      "hypotheses": "The group and finiteness fields are the domain assumptions used by the carrier instances for both sides of a comparison.",
+      "nonvacuity": "A one-element group inhabits the domain. The existence of strict refinements additionally requires separating witnesses among finite groups.",
+      "quantifiers": "Each pair of bundled groups ranges over arbitrary finite groups. The equivalence relation is defined on that entire domain.",
+      "scope_and_credit": "The finite group domain comes from Definition 1.5 and Problem 6.2 of Fernandes, Qureshi, Reis and Ribas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity gives an isomorphism from each group to itself. Isomorphic copies of the trivial group represent a single class.",
+      "clause": "isomorphism-endpoint",
+      "conclusion": "Equal isomorphism classes become singleton blocks of P₁. Pulling that partition back to group representatives gives fernandesGroupIso.",
+      "definitions": "A multiplicative equivalence is a bijection that preserves group multiplication. Nonempty of this type expresses existence.",
+      "dependencies": "The Group instances on the carriers and Mathlib multiplicative equivalence supply the ordinary isomorphism relation.",
+      "hypotheses": "Both carriers use their own Group instances, so the multiplicativity of a candidate equivalence is tested against the given operations.",
+      "nonvacuity": "The first strict comparison requires the intermediate relation to contain a pair outside group isomorphism, so the finer endpoint cannot itself satisfy the target.",
+      "quantifiers": "For each pair of finite groups, the relation requires the existence of a group isomorphism between their carriers.",
+      "scope_and_credit": "Definition 1.5(1) defines this endpoint, and the paper identifies P₁ as the corresponding partition of isomorphism classes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier over integers covers zero and negative exponents. In particular the equation at zero forces preservation of the group identity.",
+      "clause": "simultaneous-power-endpoint",
+      "conclusion": "The Lean predicate expresses exactly the relation whose classes give the P₂ blocks, with one common relabeling of the power operations.",
+      "definitions": "The carrier Equiv specifies a bijection. The equation compares the image of a power in G with the corresponding power of the image in H.",
+      "dependencies": "Mathlib supplies integer powers for each group law and Equiv for the bijection. Inverse and composition yield the symmetry and transitivity of this relation.",
+      "hypotheses": "Both groups are finite and use their bundled group operations for integer powers. The bijection is required to preserve all those power maps.",
+      "nonvacuity": "The identity bijection always witnesses self-equivalence. The second strict comparison requires a pair with a power bijection that the new partition separates.",
+      "quantifiers": "The existential bijection is chosen first for a fixed pair. The same bijection works for every element of G and every integer exponent.",
+      "scope_and_credit": "Definition 1.5(2) gives the predicate. Remark 1.6 states explicitly that one bijection is shared over the full set of exponents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Changing either representative within its group isomorphism class preserves relatedness by the inclusion of isomorphism and the equivalence laws.",
+      "clause": "invariant-existence",
+      "conclusion": "The existential equivalence relation gives precisely an invariant-induced partition in the first interval of Problem 6.2. A partition in that interval also gives such a relation by pullback.",
+      "definitions": "The equivalence classes of r define the partition. Group isomorphism being included in r ensures that the blocks descend to isomorphism classes.",
+      "dependencies": "The partition correspondence uses Equivalence and the isomorphism inclusion in the first strict refinement. Its order is given by the second strict refinement and its counterpart for isomorphism.",
+      "hypotheses": "The relation is reflexive, symmetric and transitive and satisfies both specified strict refinements over the finite group domain.",
+      "nonvacuity": "The witness obligations force the proposed invariant to identify some nonisomorphic groups and to separate some simultaneously power-equivalent groups.",
+      "quantifiers": "One relation on the entire bundled domain is chosen existentially. Reflexivity, symmetry and transitivity apply to all relevant groups.",
+      "scope_and_credit": "The paper authors posed the disjunction of three intervals. The frozen proposition fixes its first alternative, for which the pinned TrureTuring theorem gives the reference solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality at either endpoint would make the separating pair for that comparison impossible. The two pairs can be different and no distinctness of the chosen carriers is assumed.",
+      "clause": "strict-refinements",
+      "conclusion": "The first comparison puts group isomorphism inside r strictly. The second puts r inside simultaneous power equivalence strictly, in the finer-to-coarser order of the paper.",
+      "definitions": "Block containment gives inclusion of the corresponding equivalence relations. Under inclusion, unequal partitions yield a pair in the coarser equivalence relation outside the finer one.",
+      "dependencies": "The helper fernandesStrictRefines encodes pairwise implication and a separating pair. wishpool_target_prop applies it to the two endpoint relations in the source order.",
+      "hypotheses": "The comparison acts on a common finite group domain. The endpoint and candidate relations give the equivalence relations associated with the three partitions.",
+      "nonvacuity": "The first witness lies in r and outside isomorphism. The second lies in simultaneous power equivalence and outside r. Each existential is a separate conjunct of the full obligation.",
+      "quantifiers": "Each strict comparison requires an implication for every pair and its own existential pair witnessing strictness in the opposite direction.",
+      "scope_and_credit": "The refinement convention and endpoint inequality are in Section 1 of the paper. The strict intermediate interval is the first alternative of Problem 6.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e9098e71acb98df053cfcfe5deb67e41d8d7cf172c3492f41c636f006c8a2fb7",
+  "repository": "lean4human/L4H-20261210-074843-5556-FernandesQureshiReisRibasIntermediatePowerInvariant",
+  "reviewer_operation": "site-review-Fnka90ZHgb9MA2RtlYSIVYVoP1TDiGKdKkjiBr9iWd4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the finite group domain, both endpoint partitions, the shared bijection for all integer powers, and the existence of a partition in the first strict interval of Problem 6.2. Each obligation is anchored below in the README and Target.lean and traced to the fixed paper version. The Lean equivalence relation descends to isomorphism classes through its inclusion of group isomorphism. Each strict comparison has its own separating pair with the same direction as the paper convention. The other two intervals of the disjunction and the remaining questions in Section 6 are tracked at their own source coordinates.",
+  "source_digest": "447680eff2f90e8fb080c2fbc1bd77ce233ba6ba1fe4e3f20b4528ad329a302c",
+  "target_id": "proposition"
+}

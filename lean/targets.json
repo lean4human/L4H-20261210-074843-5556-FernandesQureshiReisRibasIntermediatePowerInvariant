@@ -24,6 +24,30 @@
           "value": "这样的中间不变量能区分一些在同一重标记下具有相同整数幂运算的有限群，同时仍将某些不同构的群归在一起。"
         }
       },
+      "review": {
+        "boundary_cases": "The trivial group participates in the same definitions as other finite groups. The integer quantifier includes zero and negative exponents, and distinctness of partitions is enforced separately for the two strict comparisons.",
+        "correspondence": {
+          "conclusion": "There exists one equivalence relation strictly coarser than group isomorphism and strictly finer than simultaneous power equivalence. Each strict refinement is an implication for all pairs together with a pair where the reverse implication fails.",
+          "correspondence": "Containing group isomorphism makes the equivalence relation independent of the choice of representatives by symmetry and transitivity. Its classes therefore give an isomorphism-invariant partition, and pulling back a partition of the isomorphism classes gives the bundled relation.",
+          "definitions": "The bundled Group and Finite fields specify the domain. Nonempty of a multiplicative equivalence gives group isomorphism. Simultaneous power equivalence is a bijection preserving every integer power, and strict refinement is relation implication plus a witness pair.",
+          "hypotheses": "Every carrier has a group structure and is finite. Each integer exponent uses the group structure of its carrier. The trivial group belongs to the domain, and the candidate equivalence relation applies to all finite groups.",
+          "reviewer": "site-review-Fnka90ZHgb9MA2RtlYSIVYVoP1TDiGKdKkjiBr9iWd4",
+          "scope": "This target fixes the first interval in the disjunctive Problem 6.2. The paper authors posed that interval and proved the endpoint inequality. TrureTuring supplies the cited intermediate partition for this interval at the pinned declaration.",
+          "source_statement": "The original statement in the frozen README fixes the first interval of arXiv:2609.20516v1, Problem 6.2, on all finite group isomorphism classes. Definition 1.5 and Remark 1.6 supply the two endpoint relations."
+        },
+        "dependencies": "The target imports Mathlib and uses its group, finiteness, multiplicative equivalence and integer power notions. The reference solution separately imports the pinned TrureTuring module and calls finite_source_endpoint.",
+        "domains": "The Type-level carrier is equipped with Group and Finite. Any finite group can be represented on a finite small type with its operations transported along a bijection, so these bundles cover the finite group isomorphism classes in the source.",
+        "evidence": {
+          "audit_sha256": "a45a0470a67f7b1c2d8188924f226bb0afa3cc2aab27dbb439abdfe7aeb2c538",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e9098e71acb98df053cfcfe5deb67e41d8d7cf172c3492f41c636f006c8a2fb7"
+        },
+        "nonvacuity": "The universally valid implications are joined to separate existential witness obligations. The first pair is related by the intermediate relation and fails to be isomorphic. The second is power equivalent and fails to belong to the intermediate relation.",
+        "preparer": "site-publication-3a3d07e780d65d31b1b2aae2c33d3b92efdd7f32",
+        "reviewer": "site-review-Fnka90ZHgb9MA2RtlYSIVYVoP1TDiGKdKkjiBr9iWd4",
+        "source_sha256": "447680eff2f90e8fb080c2fbc1bd77ce233ba6ba1fe4e3f20b4528ad329a302c",
+        "target_digest": "35a1f3655e794b14c68cfca9b051fbd8c5674623463440759d392f273f0285d8"
+      },
       "source": {
         "authors": [
           "Arthur Fernandes",
@@ -37,7 +61,7 @@
         "revision": "3a3d07e780d65d31b1b2aae2c33d3b92efdd7f32",
         "sha256": "447680eff2f90e8fb080c2fbc1bd77ce233ba6ba1fe4e3f20b4528ad329a302c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "35a1f3655e794b14c68cfca9b051fbd8c5674623463440759d392f273f0285d8"
     }
   }

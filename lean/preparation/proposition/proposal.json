@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "On the set of isomorphism classes of all finite groups, let $P_1$ be the partition into singletons.",
+      "id": "finite-groups",
+      "lean_fragment": "structure FernandesFiniteGroup where\n  carrier : Type\n  group : Group carrier\n  finite : Finite carrier",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $P_1$ be the partition into singletons.",
+      "id": "isomorphism-endpoint",
+      "lean_fragment": "def fernandesGroupIso (G H : FernandesFiniteGroup) : Prop :=\n  Nonempty (G.carrier ≃* H.carrier)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P_2$ be the partition in which the classes of $G$ and $H$ lie in the same block exactly when there is a single bijection $f\\colon G\\to H$ such that $f(g^n)=f(g)^n$ for every $g\\in G$ and every $n\\in\\mathbb{Z}$.",
+      "id": "simultaneous-power-endpoint",
+      "lean_fragment": "def fernandesSimultaneousPowerEquiv (G H : FernandesFiniteGroup) : Prop :=\n  ∃ f : G.carrier ≃ H.carrier, ∀ (g : G.carrier) (n : ℤ), f (g ^ n) = (f g) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a group invariant whose induced partition $P$ satisfies $P_1<P<P_2$?",
+      "id": "invariant-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ r : FernandesFiniteGroup → FernandesFiniteGroup → Prop,\n    Equivalence r ∧\n      fernandesStrictRefines fernandesGroupIso r ∧\n      fernandesStrictRefines r fernandesSimultaneousPowerEquiv",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a group invariant whose induced partition $P$ satisfies $P_1<P<P_2$? Here $A<B$ means every block of $A$ is contained in a block of $B$ and $A\\ne B$.",
+      "id": "strict-refinements",
+      "lean_fragment": "def fernandesStrictRefines (r s : FernandesFiniteGroup → FernandesFiniteGroup → Prop) :\n    Prop :=\n  (∀ G H, r G H → s G H) ∧ ∃ G H, s G H ∧ ¬ r G H\n\ndef wishpool_target_prop : Prop :=\n  ∃ r : FernandesFiniteGroup → FernandesFiniteGroup → Prop,\n    Equivalence r ∧\n      fernandesStrictRefines fernandesGroupIso r ∧\n      fernandesStrictRefines r fernandesSimultaneousPowerEquiv",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a3d07e780d65d31b1b2aae2c33d3b92efdd7f32",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target represents finite groups with their group laws and asks for an equivalence relation with both strict refinements. The proposed proof uses the pinned TrureTuring declaration to transfer the relation and its two witness pairs to the target representation.",
+      "credit": "Arthur Fernandes, Claudio Qureshi, Lucas Reis, and Sávio Ribas posed the problem in arXiv:2609.20516v1, Section 6, Problem 6.2. Their Theorem 1.7 gives the strict inequality between the endpoints. The pinned TrureTuring declaration finite_source_endpoint supplies a solution to the first alternative by adding agreement on abelianity.",
+      "motivation": "The two endpoint partitions distinguish finite groups at different levels. An intermediate invariant would recover some information lost when all integer power maps are compared under a common relabeling, while still grouping some nonisomorphic groups.",
+      "statement": "On the set of isomorphism classes of all finite groups, let $P_1$ be the partition into singletons. Let $P_2$ be the partition in which the classes of $G$ and $H$ lie in the same block exactly when there is a single bijection $f\\colon G\\to H$ such that $f(g^n)=f(g)^n$ for every $g\\in G$ and every $n\\in\\mathbb{Z}$.\n\nDoes there exist a group invariant whose induced partition $P$ satisfies $P_1<P<P_2$? Here $A<B$ means every block of $A$ is contained in a block of $B$ and $A\\ne B$.",
+      "title": "An invariant strictly between group isomorphism and simultaneous power equivalence (Fernandes–Qureshi–Reis–Ribas, Problem 6.2)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标保存有限群及其群运算，要求一个等价关系同时满足两次严格细化。拟提交的证明引用固定的 TrureTuring 声明，把关系和两对严格性见证转到目标题仓的表示中。",
+      "credit": "Arthur Fernandes、Claudio Qureshi、Lucas Reis 与 Sávio Ribas 在 arXiv:2609.20516v1 第 6 节问题 6.2 提出该问题。论文定理 1.7 给出端点之间的严格不等式。固定版本的 TrureTuring 声明 finite_source_endpoint 加入交换性一致条件，给出第一项的解答。",
+      "motivation": "论文比较了有限群的两种区分尺度。中间不变量能够恢复同一重标记下比较整数幂运算所丢失的部分信息，同时仍把一些不同构的群分在同一块。",
+      "statement": "在所有有限群的同构类构成的集合上，令 $P_1$ 为单元素块组成的划分。在划分 $P_2$ 中，$G$ 与 $H$ 的同构类位于同一块，当且仅当存在一个双射 $f\\colon G\\to H$，使得对每个 $g\\in G$ 和每个 $n\\in\\mathbb{Z}$ 都有 $f(g^n)=f(g)^n$。\n\n是否存在一个群不变量，使其诱导的划分 $P$ 满足 $P_1<P<P_2$？这里 $A<B$ 表示 $A$ 的每一块都包含在 $B$ 的某一块中，且 $A\\ne B$。",
+      "title": "群同构与同时幂等价之间的中间不变量（Fernandes–Qureshi–Reis–Ribas，问题 6.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-074843-5556-FernandesQureshiReisRibasIntermediatePowerInvariant",
+  "review_scope": {
+    "boundary_cases": "The trivial group participates in the same definitions as other finite groups. The integer quantifier includes zero and negative exponents, and distinctness of partitions is enforced separately for the two strict comparisons.",
+    "correspondence": {
+      "conclusion": "There exists one equivalence relation strictly coarser than group isomorphism and strictly finer than simultaneous power equivalence. Each strict refinement is an implication for all pairs together with a pair where the reverse implication fails.",
+      "correspondence": "Containing group isomorphism makes the equivalence relation independent of the choice of representatives by symmetry and transitivity. Its classes therefore give an isomorphism-invariant partition, and pulling back a partition of the isomorphism classes gives the bundled relation.",
+      "definitions": "The bundled Group and Finite fields specify the domain. Nonempty of a multiplicative equivalence gives group isomorphism. Simultaneous power equivalence is a bijection preserving every integer power, and strict refinement is relation implication plus a witness pair.",
+      "hypotheses": "Every carrier has a group structure and is finite. Each integer exponent uses the group structure of its carrier. The trivial group belongs to the domain, and the candidate equivalence relation applies to all finite groups.",
+      "reviewer": "site-review-Fnka90ZHgb9MA2RtlYSIVYVoP1TDiGKdKkjiBr9iWd4",
+      "scope": "This target fixes the first interval in the disjunctive Problem 6.2. The paper authors posed that interval and proved the endpoint inequality. TrureTuring supplies the cited intermediate partition for this interval at the pinned declaration.",
+      "source_statement": "The original statement in the frozen README fixes the first interval of arXiv:2609.20516v1, Problem 6.2, on all finite group isomorphism classes. Definition 1.5 and Remark 1.6 supply the two endpoint relations."
+    },
+    "dependencies": "The target imports Mathlib and uses its group, finiteness, multiplicative equivalence and integer power notions. The reference solution separately imports the pinned TrureTuring module and calls finite_source_endpoint.",
+    "domains": "The Type-level carrier is equipped with Group and Finite. Any finite group can be represented on a finite small type with its operations transported along a bijection, so these bundles cover the finite group isomorphism classes in the source.",
+    "nonvacuity": "The universally valid implications are joined to separate existential witness obligations. The first pair is related by the intermediate relation and fails to be isomorphic. The second is power equivalent and fails to belong to the intermediate relation.",
+    "preparer": "site-publication-3a3d07e780d65d31b1b2aae2c33d3b92efdd7f32",
+    "reviewer": "site-review-Fnka90ZHgb9MA2RtlYSIVYVoP1TDiGKdKkjiBr9iWd4",
+    "source_sha256": "447680eff2f90e8fb080c2fbc1bd77ce233ba6ba1fe4e3f20b4528ad329a302c",
+    "target_digest": "35a1f3655e794b14c68cfca9b051fbd8c5674623463440759d392f273f0285d8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Arthur Fernandes",
+      "Claudio Qureshi",
+      "Lucas Reis",
+      "Sávio Ribas"
+    ],
+    "locator": "arXiv:2609.20516v1, §6, Problem 6.2, first alternative, printed and PDF p. 23.",
+    "path": "README.md",
+    "prior_credit": "Fernandes, Qureshi, Reis, and Ribas posed the intermediate-invariant problem in §6. Their Theorem 1.7 establishes that the two bounding partitions differ. The fixed TrureTuring declaration PowerInvariantRefinement.finite_source_endpoint proves the first alternative by taking simultaneous power equivalence together with agreement on abelianity.",
+    "revision": "3a3d07e780d65d31b1b2aae2c33d3b92efdd7f32",
+    "sha256": "447680eff2f90e8fb080c2fbc1bd77ce233ba6ba1fe4e3f20b4528ad329a302c"
+  },
+  "source_digest": "447680eff2f90e8fb080c2fbc1bd77ce233ba6ba1fe4e3f20b4528ad329a302c",
+  "sources": {
+    "README.md": {
+      "sha256": "447680eff2f90e8fb080c2fbc1bd77ce233ba6ba1fe4e3f20b4528ad329a302c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nstructure FernandesFiniteGroup where\n  carrier : Type\n  group : Group carrier\n  finite : Finite carrier\n\ninstance FernandesFiniteGroup.instGroupCarrier (G : FernandesFiniteGroup) :\n    Group G.carrier := G.group\n\ninstance FernandesFiniteGroup.instFiniteCarrier (G : FernandesFiniteGroup) :\n    Finite G.carrier := G.finite\n\ndef fernandesGroupIso (G H : FernandesFiniteGroup) : Prop :=\n  Nonempty (G.carrier ≃* H.carrier)\n\ndef fernandesSimultaneousPowerEquiv (G H : FernandesFiniteGroup) : Prop :=\n  ∃ f : G.carrier ≃ H.carrier, ∀ (g : G.carrier) (n : ℤ), f (g ^ n) = (f g) ^ n\n\ndef fernandesStrictRefines (r s : FernandesFiniteGroup → FernandesFiniteGroup → Prop) :\n    Prop :=\n  (∀ G H, r G H → s G H) ∧ ∃ G H, s G H ∧ ¬ r G H\n\ndef wishpool_target_prop : Prop :=\n  ∃ r : FernandesFiniteGroup → FernandesFiniteGroup → Prop,\n    Equivalence r ∧\n      fernandesStrictRefines fernandesGroupIso r ∧\n      fernandesStrictRefines r fernandesSimultaneousPowerEquiv\n",
+    "state": "preparing",
+    "target_digest": "35a1f3655e794b14c68cfca9b051fbd8c5674623463440759d392f273f0285d8"
+  },
+  "target_id": "proposition"
+}
